@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complaint Management Portal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f2f2f2;
+    color: #222;
+  }
+
+  /* Header */
+  .header {
+    background: #1a4d7a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  .header h1 { margin: 0; font-size: 28px; }
+  .header p { margin: 5px 0 0 0; }
+
+  /* Menu */
+  .menu {
+    background: #333;
+    text-align: center;
+    padding: 10px;
+  }
+  .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+  }
+  .menu a:hover { background: #555; }
+
+  /* Main box */
+  .container {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+  }
+  .box {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .box h2 {
+    color: #1a4d7a;
+    margin-top: 0;
+    border-bottom: 2px solid #1a4d7a;
+    padding-bottom: 8px;
+  }
+
+  /* Form */
+  label { font-weight: bold; display: block; margin-top: 12px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #999;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+  }
+  textarea { height: 100px; }
+  .btn {
+    background: #1a4d7a;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #123653; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+  }
+  th { background: #1a4d7a; color: white; }
+  .pending { color: red; font-weight: bold; }
+  .progress { color: orange; font-weight: bold; }
+  .done { color: green; font-weight: bold; }
+
+  /* Steps and lists */
+  ol li, ul li { padding: 5px 0; line-height: 1.6; }
+
+  /* Footer */
+  .footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+  }
+  .footer p { margin: 5px 0; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .menu a { display: block; }
+    th, td { font-size: 14px; padding: 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Complaint Management Portal</h1>
+  <p>Register your complaint. We will solve it.</p>
+</div>
+
+<!-- Menu -->
+<div class="menu">
+  <a href="#home">Home</a>
+  <a href="#complaint">File a Complaint</a>
+  <a href="#status">Complaint Status</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<div class="container">
+
+  <!-- Home -->
+  <div class="box" id="home">
+    <h2>Welcome</h2>
+    <p>This portal helps you file a complaint online in a simple way. Write your problem, submit the form, and check the status of your complaint in the table below.</p>
+    <p><b>This portal is for the people of Phagwara, Punjab.</b></p>
+    <p><b>How it works:</b></p>
+    <ol>
+      <li>Fill the complaint form below.</li>
+      <li>Click on Submit Complaint.</li>
+      <li>Your complaint is saved with a Complaint ID.</li>
+      <li>Check the status — Pending, In Progress or Resolved.</li>
+    </ol>
+  </div>
+
+  <!-- Categories -->
+  <div class="box">
+    <h2>Complaint Categories</h2>
+    <ul>
+      <li>Water Problem</li>
+      <li>Electricity Problem</li>
+      <li>Road and Cleaning</li>
+      <li>Internet / Network</li>
+      <li>Hostel / College Facility</li>
+      <li>Other</li>
+    </ul>
+  </div>
+
+  <!-- Form -->
+  <div class="box" id="complaint">
+    <h2>File a Complaint</h2>
+    <form action="#" method="post" onsubmit="return submitComplaint()">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="phone">Mobile Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your mobile number" required>
+
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option>Water Problem</option>
+        <option>Electricity Problem</option>
+        <option>Road and Cleaning</option>
+        <option>Internet / Network</option>
+        <option>Hostel / College Facility</option>
+        <option>Other</option>
+      </select>
+
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" placeholder="Write subject of complaint" required>
+
+      <label for="details">Complaint Details</label>
+      <textarea id="details" name="details" placeholder="Write your complaint in detail..." required></textarea>
+
+      <button type="submit" class="btn">Submit Complaint</button>
+    </form>
+    <p id="msg" style="color: green; font-weight: bold;"></p>
+  </div>
+
+  <!-- Status Table -->
+  <div class="box" id="status">
+    <h2>Complaint Status</h2>
+    <table>
+      <tr>
+        <th>Complaint ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Subject</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>CMP101</td>
+        <td>Rahul Kumar</td>
+        <td>Water Problem</td>
+        <td>No water in hostel</td>
+        <td class="pending">Pending</td>
+      </tr>
+      <tr>
+        <td>CMP102</td>
+        <td>Priya Singh</td>
+        <td>Electricity Problem</td>
+        <td>Fan not working</td>
+        <td class="progress">In Progress</td>
+      </tr>
+      <tr>
+        <td>CMP103</td>
+        <td>Amit Verma</td>
+        <td>Internet / Network</td>
+        <td>Wi-Fi is slow</td>
+        <td class="done">Resolved</td>
+      </tr>
+      <tr>
+        <td>CMP104</td>
+        <td>Sneha Gupta</td>
+        <td>Road and Cleaning</td>
+        <td>Garbage near gate</td>
+        <td class="pending">Pending</td>
+      </tr>
+    </table>
+    <p>Note: This is a sample table to show how complaint status looks.</p>
+  </div>
+
+  <!-- Contact -->
+  <div class="box" id="contact">
+    <h2>Contact Us</h2>
+    <p><b>Office:</b> Complaint Cell, Main Building</p>
+    <p><b>Email:</b> complaints@example.com</p>
+    <p><b>Phone:</b> 1800-123-4567 (Toll Free)</p>
+    <p><b>Time:</b> Monday to Saturday, 9 AM to 5 PM</p>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>Thank You for Using Our Service</p>
+  <p>We value your feedback and are committed to resolving your complaints promptly.</p>
+</div>
+
+<script>
+  function submitComplaint() {
+    var name = document.getElementById("name").value;
+    var id = "CMP105";
+    alert("Thank you, " + name + "! Your complaint is submitted. Your Complaint ID is " + id);
+    document.getElementById("msg").innerHTML = "Your complaint is submitted. Your Complaint ID is " + id;
+    return false;
+  }
+</script>
+
+</body>
+</html>
